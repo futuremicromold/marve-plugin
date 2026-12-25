@@ -9,7 +9,7 @@ description: >
   the Lab tools from Future Micro Mold to plan the studies and work out each
   result from the measurements the user recorded.
 metadata:
-  version: 0.7.2
+  version: 0.7.3
 ---
 
 # Develop a molding process, study by study
