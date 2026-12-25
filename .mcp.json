@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "marve": {
+      "type": "http",
+      "url": "https://www.futuremicromoldllc.com/api/mcp/marve"
+    },
+    "fmm-lab": {
+      "type": "http",
+      "url": "https://www.futuremicromoldllc.com/api/mcp"
+    },
+    "fmm-portal": {
+      "type": "http",
+      "url": "https://www.futuremicromoldllc.com/portal/mcp"
+    }
+  }
+}
