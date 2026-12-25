@@ -9,7 +9,7 @@ description: >
   the Lab tools from Future Micro Mold to plan the studies and work out each
   result from the measurements the user recorded.
 metadata:
-  version: 0.7.3
+  version: 0.7.4
 ---
 
 # Develop a molding process, study by study
@@ -20,7 +20,7 @@ calculation. The person supplies the measurements from the press.
 
 ## Rules that hold for the whole conversation
 
-<!-- rules:start (written by `npm run plugin:build` from the connector's own rules; do not edit by hand) -->
+<!-- rules:start (the connector's own rules, written in automatically; do not edit by hand) -->
 - Every number comes from the data supplied. Do not compute these results yourself, and do not present a tool result as a claim about any particular supplier.
 - Nothing sent to these tools is stored.
 <!-- rules:end -->

@@ -1,6 +1,6 @@
 {
   "name": "marve",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "description": "Work with Future Micro Mold from your own Claude: check a plastic part for injection molding or for FDM 3D printing, read and price a part for CNC machining and follow its order, review a drawing, re-check a revision, follow your project in the client portal, and develop the molding process study by study. Every price comes from Future Micro Mold, from its pricing tool or one of its engineers; only you place an order.",
   "icon": "./assets/icon.png",
   "author": {

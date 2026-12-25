@@ -75,14 +75,13 @@ other parts work as normal.
 
 ## What it sends, and where
 
-The plugin holds instructions and three connector addresses. It runs no code
-of its own and installs nothing.
+The plugin holds instructions and three connector addresses, and no programs.
 
 - The files you choose to upload, and the inputs each tool needs (material,
   tolerance, quantity, press measurements), go to Future Micro Mold's servers
   at `www.futuremicromoldllc.com` and the hosting services they run on. Where
-  Claude can run commands, it may upload the files you name with `curl`, to
-  our file storage on Vercel.
+  your Claude app can send files itself, it may upload the files you name
+  straight to our file storage on Vercel.
 - If you ask for an engineer's price, we also receive the email you give, and
   your name and company if you give them.
 - If you order, you enter your card, email, phone and shipping address on
