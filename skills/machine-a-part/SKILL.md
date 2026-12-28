@@ -5,13 +5,16 @@ description: >
   "quote this part for CNC", "how much to machine this", "can you mill this
   part", "order this machined part", "price this aluminum part", "where is my
   order", or shares a STEP file of a part they want CNC machined by Future
-  Micro Mold. It reads the part for machining, prices it from a real machining
+  Micro Mold. Use it as well when someone has a machined metal part designed in
+  Claude, in 3D Builds or any other CAD, and asks to "get it made", "find a
+  shop", "who can make this", "what would five cost" or "order this design".
+  It reads the part for machining, prices it from a real machining
   plan where that is switched on, shows what drives the cost and which design
   changes lower it, gives the person a checkout link, asks an engineer for the
   price when there is no instant one, and follows the order to the tracking
   number.
 metadata:
-  version: 0.7.4
+  version: 0.8.0
 ---
 
 # Machine a part
@@ -42,11 +45,11 @@ that are missing, in one message, and never pick one yourself:
    from; ask for the STEP.
 2. The material, from the list in the `quote_cnc_part` tool description (for
    example `al6061` for aluminum 6061). If they name a material that is not
-   listed, say it is not priced instantly and go to step 5.
+   listed, say it is not priced instantly and go to "When there is no instant price".
 3. The tightest tolerance the part needs, as one of the tool's tolerance
    classes. If they do not know, say the standard class (ISO 2768-m) is what a
    part with no called-out tolerances gets, and let them choose. Anything
-   tighter than ±25 µm is not priced instantly: go to step 5.
+   tighter than ±25 µm is not priced instantly: go to "When there is no instant price".
 4. The quantity.
 5. The PDF drawing, whenever the part has a tolerance tighter than the general
    class, a tapped or threaded hole, a fit, a surface finish, a coating or a
@@ -58,14 +61,52 @@ that are missing, in one message, and never pick one yourself:
 Ask once whether the part is export-controlled (ITAR or EAR). If it is, stop
 as the rules above say.
 
+## A design made in Claude (3D Builds)
+
+The person has been designing here, so carry over what the design already says
+and ask only for the rest.
+
+- **Which parts.** This skill takes the parts made by machine in a metal on the
+  `quote_cnc_part` list. Name them. A printed part goes to the
+  `check-part-for-molding` skill. Future Micro Mold does not laser cut or sell
+  bought hardware: say so, and help the person find those elsewhere.
+- **Other shops.** If the person asked for shops in general, look for them as
+  you normally would, and offer this price next to them. Say that Marve is
+  Future Micro Mold's own service and prices only what Future Micro Mold makes.
+- **Delivery.** The instant price includes shipping in the US only. If the
+  parts go elsewhere, offer the engineer's price ("When there is no instant
+  price", below).
+- **The file.** Ask about export control first. Each part goes in as its own
+  STEP. When you can export the STEP and the connector gives you a way to
+  upload it, do that. Otherwise the person saves it from the design, with
+  Share, Export, or the STEP download on the Build it tab, and drops it in the
+  Marve box.
+- **Material and quantity.** The STEP usually names the material, and
+  `list_uploaded_files` repeats the name: have the person confirm it. For the
+  quantity, say how many one build needs and ask how many builds they want.
+- **Tolerances, threads and finish.** The instant price reads the shape alone.
+  Before you price, check whether the design states any of these:
+  - Nothing stated: have the person choose the tolerance class, as above, then
+    price it from step 1 below.
+  - A tolerance tighter than ±25 µm, or a tapped hole, a fit, a coating or a
+    finish: do not give an instant price for the bare shape as if it covered
+    them. Say which ones they are and offer the engineer's price, with a PDF
+    drawing that calls them out if there is one. With no drawing, put them in
+    the note, in the design's own words.
+  - Any other tolerance: ask for the PDF drawing and price with it.
+- **Changes.** When a change lowers the price, offer to make it in the design,
+  export the part again and price the new file. A changed design is a new part:
+  never reuse the old price.
+
 ## Steps
 
 ### 1. Upload
 
 Call `start_part_upload` once and keep the `session`. Get the file in by the
 first way that applies: `attach_chat_files` for a file attached to the chat,
-otherwise give the person the upload link. The drawing goes on the same link
-as the STEP file. Call `list_uploaded_files` to confirm the names.
+otherwise ask the person to drop it in the Marve box, which opens beside the
+chat or in it. Give the upload link only if they do not see the box. The
+drawing goes on the same link as the STEP file. Call `list_uploaded_files` to confirm the names.
 
 ### 2. Read the part for machining
 
@@ -123,6 +164,10 @@ the price; there is no checkout link, so go to step 5.
 If the person changes the design, upload the new revision to the same session
 and call `quote_cnc_part` again with its file name. For another quantity,
 material or tolerance, call it again. Never work a price out yourself.
+
+In apps that show cards the price is on the Marve card, beside the chat where
+there is room. The person can press another quantity there and get its price.
+When they do, talk about that price, not the earlier one.
 
 ### 4. Hand over the checkout link
 

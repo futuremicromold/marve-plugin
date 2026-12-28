@@ -8,7 +8,7 @@ description: >
   works through the Future Micro Mold client portal connector, which needs the
   customer's portal sign-in.
 metadata:
-  version: 0.7.4
+  version: 0.8.0
 ---
 
 # Track a project with Future Micro Mold

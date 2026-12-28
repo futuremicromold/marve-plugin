@@ -13,7 +13,7 @@ description: >
   Future Micro Mold: part read, first-order mold spec, 3D printing read and a
   quote request.
 metadata:
-  version: 0.7.4
+  version: 0.8.0
 ---
 
 # Check a part for injection molding
@@ -63,8 +63,9 @@ later call. Then get the files in, by the first way that applies:
 
 1. Files attached to this chat and `attach_chat_files` is available: call it
    with those files.
-2. Otherwise give the person the upload link and wait until they say the
-   upload is done.
+2. Otherwise ask the person to drop the files in the Marve box, which opens
+   beside the chat or in it. Give the upload link only if they do not see the
+   box. Wait until the files are uploaded.
 
 Call `list_uploaded_files` to confirm what arrived.
 
