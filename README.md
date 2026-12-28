@@ -80,7 +80,7 @@ The plugin holds instructions and three connector addresses, and no programs.
 
 - The files you choose to upload, and the inputs each tool needs (material,
   tolerance, quantity, press measurements), go to Future Micro Mold's servers
-  at `www.futuremicromoldllc.com` and the hosting services they run on. Where
+  and the hosting services they run on. Where
   your Claude app can send files itself, it may upload the files you name
   straight to our file storage on Vercel.
 - If you ask for an engineer's price, we also receive the email you give, and
