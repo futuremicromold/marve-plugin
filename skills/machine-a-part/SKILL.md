@@ -15,7 +15,7 @@ description: >
   price when there is no instant one, and follows the order to the tracking
   number.
 metadata:
-  version: 0.8.2
+  version: 0.8.3
 ---
 
 # Machine a part
@@ -28,7 +28,7 @@ ships. Every number comes from the tools. The person pays; you never do.
 
 <!-- rules:start (the connector's own rules, written in automatically; do not edit by hand) -->
 - PRICE AND LEAD TIME: never state, estimate or imply a price, cost or lead time of your own for a mold, a molded part, a printed part or anything else — not from part size, cavity count, volume or anything else. These tools return two prices, both for CNC machined parts: quote_cnc_part's instant price, where that tool is offered, and an engineer's price that order_status returns for a request_engineer_price reference (see ENGINEER PRICE). For quote_cnc_part's: report its price, lead time and checkout link exactly as returned, call an estimate an estimate, and never change, round, discount or extrapolate it (for another quantity, material or tolerance, call quote_cnc_part again). Everything else comes only from Future Micro Mold engineering: call send_quote_request and give the person the link, or request_engineer_review to book a call.
-- ORDERS AND PAYMENT: you never place an order or pay. Only the person does: the checkout link opens Future Micro Mold's own order page, which goes on to Stripe for the card. Give them the link and say what it does (it holds the card; the card is charged only after the shop has programmed the part and the plan matches the price). Never ask for, take or type a card number or an address. Future Micro Mold does not make firearms, other weapons or parts for them: if the part is one, say so and do not price it. After checkout, order_status with the order reference from the quote says where the order is; report it as returned.
+- ORDERS AND PAYMENT: you never place an order or pay. Only the person does: the checkout link opens Future Micro Mold's own order page, which goes on to Stripe for the card. Give them the link and say what it does (it holds the card; the card is charged only after the order has passed Future Micro Mold's engineering and contract review). Never ask for, take or type a card number or an address. Future Micro Mold does not make firearms, other weapons or parts for them: if the part is one, say so and do not price it. After checkout, order_status with the order reference from the quote says where the order is; report it as returned.
 - ENGINEER PRICE: where request_engineer_price is offered, offer it for any CNC part without an instant price: one quote_cnc_part refused or only estimated, one the machining read could not cover, or one whose material, tolerance or quantity quote_cnc_part does not take. The exception is a drawing that only disagrees with what the person asked for: they say which one governs, and you call quote_cnc_part again. Where request_engineer_price is not offered, call send_quote_request with that part instead. Call request_engineer_price only after the person agrees, gives the email the quote should go to and says whether the part is export-controlled. When the tool gives a due time, repeat it exactly; when it gives none, do not give one. Never work one out. A Future Micro Mold engineer sets the price: never estimate the price yourself. order_status with the reference the tool returns says where the request stands and gives the engineer's price once it is sent: report that price exactly as order_status returns it. The person orders on the quote page order_status links to; you never order or pay for them.
 - CERTIFICATIONS: Future Micro Mold does not hold ISO 13485 certification, FDA registration or a cleanroom. Never claim or imply any of them. If asked, say they are not in place and point to the engineering review.
 - EXPORT CONTROL: if the person mentions ITAR, EAR, export-controlled or controlled technical data, do not take those files through these tools. Point them to a Future Micro Mold engineer (request_engineer_review).
@@ -80,8 +80,9 @@ and ask only for the rest.
   parts go elsewhere, offer the engineer's price ("When there is no instant
   price", below).
 - **The file.** Ask about export control first. Each part goes in as its own
-  STEP. When you can export the STEP and the connector gives you a way to
-  upload it, do that. Otherwise the person saves it from the design, with
+  STEP. When you can export the STEP and send it yourself, do that and ask the
+  person for nothing: no box, no link. Say in one line that the file goes to
+  Future Micro Mold, where it is stored privately. Otherwise the person saves it from the design, with
   Share, Export, or the STEP button on the Build it tab, and drops it in the
   Marve box.
 - **Material and quantity.** The STEP usually names the material, and
@@ -105,18 +106,24 @@ and ask only for the rest.
 
 ### 1. Upload
 
-Call `start_part_upload` once and keep the `session`. Get the file in by the
-first way that applies: `attach_chat_files` for a file attached to the chat,
-otherwise ask the person to drop it in the Marve box, which opens beside the
-chat or in it. Give the upload link only if they do not see the box. The
-drawing goes on the same link as the STEP file. Call `list_uploaded_files` to confirm the names.
+Get the files in by the first way that applies, and keep the `session`:
+
+1. When you can send them yourself, do that. Use `attach_chat_files` for files
+   attached to the chat, and the connector's tool for uploading files directly
+   for a part you exported from a design or a file you can reach. Each starts
+   the `session` and shows the person nothing.
+2. Otherwise call `start_part_upload` and ask the person to drop the files in
+   the Marve box. Give the upload link only if they do not see the box.
+
+The drawing goes in the same session as the STEP file. Call
+`list_uploaded_files` to confirm the names.
 
 ### 2. Read the part for machining
 
 Call `analyze_part_for_machining` when it is offered, with the material.
-Report what it found: the setups, any tilted (3+2) plane, how the part is
-held, anything no direction reaches, holes, pockets and thin walls, and what
-it did not check. Do not call the part "machinable".
+Say in a sentence or two what matters: the setups, anything no direction
+reaches, thin walls or sharp inside corners, and what it did not check. Give
+the rest when the person asks. Do not call the part "machinable".
 
 If the read says the part is larger than the mill it plans for, say so and go
 to step 5: Future Micro Mold runs larger machines, and an engineer prices the
@@ -180,9 +187,9 @@ Give the person the checkout link from the quote and say plainly:
   the price, and then Stripe's page, where they enter the card and the US
   shipping address themselves;
 - the card is held, not charged;
-- the card is charged once the shop has programmed the part and its plan
-  matches the price, and the hold is released otherwise, with an email saying
-  why;
+- every order goes through Future Micro Mold's engineering and contract
+  review: the card is charged once an engineer accepts the order, and the hold
+  is released otherwise, with an email saying why;
 - the link works for 30 minutes; after that you price the part again.
 
 Keep the order reference from the quote. Do not open the link yourself, and

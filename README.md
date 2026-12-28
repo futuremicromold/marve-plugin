@@ -39,8 +39,8 @@ spec is an estimate from the engine that no engineer has checked.
 
 Only you place an order. The checkout link opens our order page, where you
 review the part and price, and then Stripe's page, where you enter the card and the shipping address yourself. The card is held, not
-charged, until the shop has programmed the part and its plan matches the
-price; otherwise the hold is released and we email you why. An engineer's quote
+charged, until the order has passed our engineering and contract review;
+otherwise the hold is released and we email you why. An engineer's quote
 has its own page, where you order by card or take the PDF for a purchase order.
 There the card is held until a person at Future Micro Mold confirms the job.
 
@@ -81,8 +81,8 @@ The plugin holds instructions and three connector addresses, and no programs.
 - The files you choose to upload, and the inputs each tool needs (material,
   tolerance, quantity, press measurements), go to Future Micro Mold's servers
   and the hosting services they run on. Where
-  your Claude app can send files itself, it may upload the files you name
-  straight to our file storage on Vercel.
+  your Claude app can send files itself, it may upload the files you name,
+  or the part you ask it to price, straight to our file storage on Vercel.
 - If you ask for an engineer's price, we also receive the email you give, and
   your name and company if you give them.
 - If you order, you enter your card, email, phone and shipping address on

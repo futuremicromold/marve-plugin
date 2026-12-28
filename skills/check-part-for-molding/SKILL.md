@@ -15,7 +15,7 @@ description: >
   Future Micro Mold: part read, first-order mold spec, 3D printing read and a
   quote request.
 metadata:
-  version: 0.8.2
+  version: 0.8.3
 ---
 
 # Check a part for injection molding
@@ -28,7 +28,7 @@ adjust any number yourself.
 
 <!-- rules:start (the connector's own rules, written in automatically; do not edit by hand) -->
 - PRICE AND LEAD TIME: never state, estimate or imply a price, cost or lead time of your own for a mold, a molded part, a printed part or anything else — not from part size, cavity count, volume or anything else. These tools return two prices, both for CNC machined parts: quote_cnc_part's instant price, where that tool is offered, and an engineer's price that order_status returns for a request_engineer_price reference (see ENGINEER PRICE). For quote_cnc_part's: report its price, lead time and checkout link exactly as returned, call an estimate an estimate, and never change, round, discount or extrapolate it (for another quantity, material or tolerance, call quote_cnc_part again). Everything else comes only from Future Micro Mold engineering: call send_quote_request and give the person the link, or request_engineer_review to book a call.
-- ORDERS AND PAYMENT: you never place an order or pay. Only the person does: the checkout link opens Future Micro Mold's own order page, which goes on to Stripe for the card. Give them the link and say what it does (it holds the card; the card is charged only after the shop has programmed the part and the plan matches the price). Never ask for, take or type a card number or an address. Future Micro Mold does not make firearms, other weapons or parts for them: if the part is one, say so and do not price it. After checkout, order_status with the order reference from the quote says where the order is; report it as returned.
+- ORDERS AND PAYMENT: you never place an order or pay. Only the person does: the checkout link opens Future Micro Mold's own order page, which goes on to Stripe for the card. Give them the link and say what it does (it holds the card; the card is charged only after the order has passed Future Micro Mold's engineering and contract review). Never ask for, take or type a card number or an address. Future Micro Mold does not make firearms, other weapons or parts for them: if the part is one, say so and do not price it. After checkout, order_status with the order reference from the quote says where the order is; report it as returned.
 - ENGINEER PRICE: where request_engineer_price is offered, offer it for any CNC part without an instant price: one quote_cnc_part refused or only estimated, one the machining read could not cover, or one whose material, tolerance or quantity quote_cnc_part does not take. The exception is a drawing that only disagrees with what the person asked for: they say which one governs, and you call quote_cnc_part again. Where request_engineer_price is not offered, call send_quote_request with that part instead. Call request_engineer_price only after the person agrees, gives the email the quote should go to and says whether the part is export-controlled. When the tool gives a due time, repeat it exactly; when it gives none, do not give one. Never work one out. A Future Micro Mold engineer sets the price: never estimate the price yourself. order_status with the reference the tool returns says where the request stands and gives the engineer's price once it is sent: report that price exactly as order_status returns it. The person orders on the quote page order_status links to; you never order or pay for them.
 - CERTIFICATIONS: Future Micro Mold does not hold ISO 13485 certification, FDA registration or a cleanroom. Never claim or imply any of them. If asked, say they are not in place and point to the engineering review.
 - EXPORT CONTROL: if the person mentions ITAR, EAR, export-controlled or controlled technical data, do not take those files through these tools. Point them to a Future Micro Mold engineer (request_engineer_review).
@@ -60,14 +60,16 @@ Before uploading anything, ask once whether the part is export-controlled
 
 ### 2. Upload
 
-Call `start_part_upload` once and keep the `session` it returns for every
-later call. Then get the files in, by the first way that applies:
+Get the files in by the first way that applies, and keep the `session` for
+every later call:
 
-1. Files attached to this chat and `attach_chat_files` is available: call it
-   with those files.
-2. Otherwise ask the person to drop the files in the Marve box, which opens
-   beside the chat or in it. Give the upload link only if they do not see the
-   box. Wait until the files are uploaded.
+1. When you can send them yourself, do that. Use `attach_chat_files` for files
+   attached to the chat, and the connector's tool for uploading files directly
+   for a part you exported from a design or a file you can reach. Each starts
+   the `session` and shows the person nothing.
+2. Otherwise call `start_part_upload` and ask the person to drop the files in
+   the Marve box. Give the upload link only if they do not see the box. Wait
+   until the files are uploaded.
 
 Call `list_uploaded_files` to confirm what arrived.
 
