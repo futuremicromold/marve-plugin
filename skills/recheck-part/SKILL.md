@@ -8,7 +8,7 @@ description: >
   check. It reads both revisions with the Marve tools from Future Micro Mold and
   reports what cleared, what is new and what is unchanged.
 metadata:
-  version: 0.8.1
+  version: 0.8.2
 ---
 
 # Re-check a revised part

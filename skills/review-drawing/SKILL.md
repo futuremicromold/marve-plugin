@@ -9,7 +9,7 @@ description: >
   drawing asks for, checks it against the uploaded part, and lists what is
   missing or needs an engineer before a quote.
 metadata:
-  version: 0.8.1
+  version: 0.8.2
 ---
 
 # Review a part drawing

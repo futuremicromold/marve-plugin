@@ -7,14 +7,15 @@ description: >
   order", or shares a STEP file of a part they want CNC machined by Future
   Micro Mold. Use it as well when someone has a machined metal part designed in
   Claude, in 3D Builds or any other CAD, and asks to "get it made", "find a
-  shop", "who can make this", "what would five cost" or "order this design".
+  shop", "make the parts under Machine", "who can make this", "what would five
+  cost" or "order this design".
   It reads the part for machining, prices it from a real machining
   plan where that is switched on, shows what drives the cost and which design
   changes lower it, gives the person a checkout link, asks an engineer for the
   price when there is no instant one, and follows the order to the tracking
   number.
 metadata:
-  version: 0.8.1
+  version: 0.8.2
 ---
 
 # Machine a part
@@ -66,7 +67,9 @@ as the rules above say.
 The person has been designing here, so carry over what the design already says
 and ask only for the rest.
 
-- **Which parts.** This skill takes the parts made by machine in a metal on the
+- **Which parts.** "Find a shop" in 3D Builds sends the name of a group:
+  "Machine", "Filament print", "Laser cut". Look in the design for the parts in
+  that group. This skill takes the parts made by machine in a metal on the
   `quote_cnc_part` list. Name them. A printed part goes to the
   `check-part-for-molding` skill. Future Micro Mold does not laser cut or sell
   bought hardware: say so, and help the person find those elsewhere.
